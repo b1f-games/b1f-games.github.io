@@ -153,9 +153,16 @@ VK_PERIOD:190,VK_SLASH:191,VK_BACK_QUOTE:192,VK_OPEN_BRACKET:219,VK_BACK_SLASH:2
 // 説明文は出さない。最初の数分の出来事で分かるように作る。
 const cv=document.getElementById('c');let ctx=cv.getContext('2d');
 const Q=new URLSearchParams(location.search);
+// ---- 言語（日本語が原本。英語は en.json を build.py が埋め込む。?lang=en|ja、なければ前回の選択、なければ端末の言語） ----
+const ENJ={"map":{"色":"Color","音":"Sound","言葉":"Words","場所":"Places","旋律":"Melody","歌":"Song","絵":"Art","おかえり":"Welcome","あした":"Tomorrow","また":"Again","とどいた":"Made it","まってる":"Waiting","操作":"Controls","ひろう":"Take","おいていく":"Leave it","感覚":"Senses","しらべる":"Look","綱を のぼる":"Climb up","地上。":"The ground.","もう おぼえている。":"Already remembered.","色を ひろった。":"Took a color.","旋律を ひろった。":"Took a melody.","言葉を ひろった。":"Took a word.","きえた。":"are gone.","言葉が ":"Words ","色が 消えた。":"Color is gone.","音が 消えた。":"Sound is gone.","「……そう。そうだった」":"“…Yes. That was it.”","「……そう」":"“…I see.”","「……ちがう 気が する」":"“…That doesn't feel right.”","「なにが あった？」":"“What was there?”","ふれると 鳴る":"Tap to hear","これだった":"This one","おぼえていない":"I don't remember","二人で 作った。":"The two of us made this.","となりの機体は、まだ 泣いている。":"The other unit is still crying.","二人で 歌う":"Sing together","地上へ 降りる":"Descend to the ground","地上は、そのまま のこっている。":"The ground remains as it was.","体験版は ここまで。":"The demo ends here.","　B1F Games 次回作（制作中）":" · B1F Games · in development","もう1作 DEAR BALLAST を遊ぶ":"Play DEAR BALLAST","X で 続報を 待つ":"Follow on X","ここに、だれかが いた。":"Someone was here.","つづきから":"Continue","はじめから":"New game","もう一度 押す":"Tap again","記録が 消えます":"Save will be erased","記録を 消して 始める":"Erase save and start","画面に ふれて はじめる":"Tap to begin","体験版（制作中）・約10分・音が 出ます（イヤホン推奨）":"Demo · about 10 min · with sound (earphones best)","また 目が さめた。":"It woke again.","画面に ふれる":"Tap","なにも 見えない。なにも 聞こえない。":"Nothing seen. Nothing heard.","止まった。":"It stopped."},"places":{"A":[{"t":["Curtains on the window.","The color of morning light."],"l":["Curtains on the window.","The color does not register."],"g":["A window.","The curtains are gone."],"q":["The curtains in the house —","what color were they?"]},{"t":["Two rice bowls.","One is still face-down."]},{"t":["Only one chair","is pulled out."]},{"t":["A small box on the shelf.","Lid open, it plays.","It catches at the same spot."],"l":["A small box on the shelf.","The lid is opened.","No sound comes."],"g":["A shelf.","The box is gone."],"q":["The box on the shelf at home —","how did it sound?"]},{"t":["A note taped to the door.","“Eat without me. Welcome home.”"],"g":["A door.","The note is gone."],"q":["The note on the door at home —","what did it say?"]}],"B":[{"t":["A shoe rack.","One small pair of indoor shoes","is left."]},{"t":["Writing left on the blackboard.","“Continued tomorrow.”"],"g":["A blackboard.","The writing is gone."],"q":["The classroom blackboard —","what did it say?"]},{"t":["A painting on the wall. A sky.","It runs off the paper."],"l":["A painting on the wall.","The color does not register."],"g":["A wall.","The painting is gone."],"q":["The painting in the classroom —","what color was it?"]},{"t":["Small desks in rows.","On one, the scribbles run deep."]},{"t":["Press a key, and it sounds.","One key stays down."],"l":["A key is pressed.","No sound comes."],"g":["By the wall.","The organ is gone."],"q":["The organ in the classroom —","how did it sound?"]}],"C":[{"t":["An umbrella on the bench.","Folded, leaning there."],"l":["An umbrella on the bench.","The color does not register."],"g":["A bench.","The umbrella is gone."],"q":["The umbrella at the station —","what color was it?"]},{"t":["The clock has stopped.","A vine winds round its hands."]},{"t":["A message board.","“Gone ahead. Here again.”"],"g":["A message board.","The writing is gone."],"q":["The station message board —","what did it say?"]},{"t":["Pull the cord; the bell rings.","It keeps ringing a while."],"l":["The cord is pulled.","No sound comes."],"g":["A post.","The bell is gone."],"q":["The bell at the station —","how did it sound?"]},{"t":["One ticket on the ground.","The destination has faded."]}],"D":[{"t":["A swing.","Only one chain is new."]},{"t":["A small bucket in the sandbox.","The rim is chipped."],"l":["A small bucket in the sandbox.","The color does not register."],"g":["A sandbox.","The bucket is gone."],"q":["The bucket in the sandbox —","what color was it?"]},{"t":["Lines up the post of the slide.","By the highest one:","“Made it.”"],"g":["The post of the slide.","The lines are gone."],"q":["The post of the slide —","what did it say?"]},{"t":["A speaker on a pole.","Tap it, and the evening tune","plays a little."],"l":["A speaker on a pole.","It is tapped.","No sound comes."],"g":["A pole.","The speaker is gone."],"q":["The speaker in the park —","how did it sound?"]},{"t":["A drinking fountain.","The tap still points up."]}],"E":[{"t":["Clocks lined up on a shelf.","Each shows a different time."]},{"t":["An old radio.","Turn the dial, and it plays.","The same song, from the middle."],"l":["An old radio.","The dial is turned.","No sound comes."],"g":["A workbench.","The radio is gone."],"q":["The radio at the repair shop —","how did it sound?"]},{"t":["Glasses on the workbench.","One arm, half mended."]},{"t":["Spools of thread in a drawer.","Only one is partly used."],"l":["Spools of thread in a drawer.","The color does not register."],"g":["A drawer.","The spool is gone."],"q":["The spool at the repair shop —","what color was it?"]},{"t":["A single claim ticket.","“Waiting, when it's fixed.”"],"g":["A counter.","The ticket is gone."],"q":["The ticket at the repair shop —","what did it say?"]}]},"pro":[["A city floats in the sky.","Only machines move there.","Since when,","no one has kept count."],["The machines repeat","what they were set to do.","Sweep. Carry. Mend.","None looks below the clouds."],["One day, a single unit","stopped its hands."],["It woke.","The light is bright, it thought.","That it had thought at all","surprised it, a little."],["There is a hole in its chest.","The shape of something","that once fit there."],["Beside it, a unit of the same make.","Knees drawn up, crying.","The same hole in its chest."],["“Below the clouds is the ground.”","“Long ago, someone","  lived there.”","“Now, only traces.”"],["“Everything I found,","  I carried back.”","“…Even so, this","  was never filled.”"],["A rope drops below the clouds.","Descend."]],"ftr":[["A bicycle.","Dead leaves fill the basket."],["A mailbox.","Its mouth still open."],["A streetlamp.","Still lit."],["White lines of a crosswalk.","They go on under the grass."],["A public phone.","The receiver hangs off the hook."],["A flower bed.","Flowers no one planted","are in bloom."],["A bench.","Worn down on one side only."],["A notice board.","Only pale squares remain."],["A tricycle.","It faces toward the house."],["A laundry pole.","One clothespin is left."]],"tips":{"walk":[["Controls","Press and hold the screen","in the direction you want to go."],["Controls","Look for buildings","with a glowing mark.","Touch one to go inside."],["Controls","To go back, return under this rope.","“Climb up” takes you to the base."]],"place":[["Controls","Inside, walk left and right.","Where ▼ appears, tap “Look”."],["Controls","Walk to either edge","to go back outside."]],"pick":[["Take","You carry it back. In return,","you lose one sense, and the thing","vanishes from the ground."],["Leave it","You lose nothing.","If you remember it,","you can tell of it at the base."]],"loss":[["Senses","Lose three, and this descent ends.","The next one to go","is lit in the row below."]]}};
+let LANG=Q.get('lang');if(LANG!='en'&&LANG!='ja'){try{LANG=localStorage.getItem('b1f_g2_lang');}catch(e){}}
+if(LANG!='en'&&LANG!='ja')LANG=/^ja/i.test(navigator.language||'')?'ja':'en';
+const EN=LANG=='en';function tr(s){return EN&&ENJ.map[s]||s;}
+document.documentElement.lang=LANG;if(EN)document.title='UNTAKEN demo (in progress) | B1F Games';
+function setLang(l){try{localStorage.setItem('b1f_g2_lang',l);}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',l);location.replace(u.toString());}
 const W=208;let H=272,MAPH=208,OY=0;
 const SPEED=46,PW=300,GAP=70,X0=90,ROPE=40,NPL=5,WORLD=X0+NPL*(PW+GAP)+10,NEED=5;
-const BUILD='g2d-8';
+const BUILD='g2d-9';
 const TITLE='UNTAKEN';
 const MS=40,T=16,PXO=40,WP=PW+80;   // 地上の広さ（マス）、マスの大きさ、場所の中での絵の位置と幅
 const SN={color:'色',sound:'音',word:'言葉'};
@@ -221,6 +228,7 @@ const FTR=[   // 歩いていて出会う、小さな跡（断片ではない）
  ['自転車。','かごに、枯れ葉が たまっている。'],['郵便受け。','口が、あいたまま。'],['街灯。','まだ、ついている。'],['横断歩道の 白い 線。','草の 下に、つづいている。'],
  ['公衆電話。','受話器が、はずれている。'],['花だん。','だれも 植えていない 花が','咲いている。'],['ベンチ。','片側だけ、すり減っている。'],['掲示板。','紙の 跡だけが、四角く のこっている。'],
  ['三輪車。','ハンドルが、家の ほうを 向いている。'],['物干し竿。','洗濯ばさみが、ひとつ のこっている。']];
+if(EN){for(const k in PLACES)PLACES[k].spots.forEach((s,i)=>Object.assign(s,ENJ.places[k][i]));PRO.forEach((P,i)=>{P.lines=ENJ.pro[i];});ENJ.ftr.forEach((a,i)=>{FTR[i]=a;});}   // 英語：行の区切りが変わるので、文のまとまりごと差し替える
 
 function rng(a){a>>>=0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function hash(x,y,s){let h=(x*374761393+y*668265263+(s|0)*1442695041)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967296;}
@@ -236,7 +244,7 @@ function nTaken(){return Object.keys(SV.taken).length;}
 
 // ---- 計測（公開ページだけ。?dev=1 は外す。ID が空なら何もしない） ----
 const GA_ID=Q.has('dev')?'':'G-NBD6ZR8S06';let started=false;
-function ev(name,params){try{if(GA_ID&&window.gtag)gtag('event',name,Object.assign({build:BUILD},params||{}));}catch(e){}}
+function ev(name,params){try{if(GA_ID&&window.gtag)gtag('event',name,Object.assign({build:BUILD,lang:LANG},params||{}));}catch(e){}}
 if(GA_ID){try{window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',GA_ID,{build:BUILD});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(sc);}catch(e){}}
 
 // ---- 音（曲は ground.mp3。読めなければ低い持続音だけ） ----
@@ -266,9 +274,9 @@ addEventListener('resize',fit);fit();
 // ---- 描く道具 ----
 function px(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
 function scr(s){return[...String(s)].map(c=>(c==' '||c=='　'||c=='\n')?c:GL[(c.codePointAt(0)*7+3)%GL.length]).join('');}
-function txt(s,x,y,c,size,align){ctx.font=(size||9)+'px '+FONT;ctx.textBaseline='top';ctx.textAlign=align||'left';ctx.fillStyle=c||'#dfe6f2';ctx.fillText(s,x,y);}
+function txt(s,x,y,c,size,align){s=tr(s);ctx.font=(size||9)+'px '+FONT;ctx.textBaseline='top';ctx.textAlign=align||'left';ctx.fillStyle=c||'#dfe6f2';ctx.fillText(s,x,y);}
 function wordsLost(){return scene=='ground'&&G&&G.lost.word;}
-function txtG(s,x,y,c,size,align){txt(wordsLost()?scr(s):s,x,y,c,size,align);}
+function txtG(s,x,y,c,size,align){s=tr(s);txt(wordsLost()?scr(s):s,x,y,c,size,align);}
 function box(x,y,w,h){px(x,y,w,h,'#7f8ea6');px(x+1,y+1,w-2,h-2,'#10141f');}
 function button(r,label,on,size){px(r.x,r.y,r.w,r.h,on?'#e9c98a':'#7f8ea6');px(r.x+1,r.y+1,r.w-2,r.h-2,on?'#2a2418':'#151a27');txt(label,r.x+r.w/2,r.y+(r.h-(size||10)-1)/2,on?'#f6dfae':'#dfe6f2',size||10,'center');}
 function hit(r,x,y){return x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h;}
@@ -290,7 +298,7 @@ function genField(seed){   // 毎回形の変わる地上（見下ろし）。�
   function pick(minD,maxD,sep){for(let t=0;t<500;t++){const i=q[(r()*q.length)|0];if(dist[i]<minD||dist[i]>maxD||objAt.has(i))continue;const x=i%MS,y=(i/MS)|0;if(all.every(o=>Math.abs(o.x-x)+Math.abs(o.y-y)>=sep))return i;}return-1;}
   for(const p of['A','B','C','D','E'].sort(()=>r()-0.5)){const i=pick(9,38,9);if(i<0)return null;const e={type:'ent',p:p,x:i%MS,y:(i/MS)|0};ents.push(e);all.push(e);objAt.set(i,e);}
   const road=new Uint8Array(MS*MS);for(const e of ents){let c=e.y*MS+e.x;while(c>=0&&c!=sy*MS+sx){if(hash(c%MS>>1,(c/MS)>>1,seed+9)<0.72)road[c]=1;c=prev[c];}}
-  const pool=FTR.slice().sort(()=>r()-0.5);for(let k=0;k<8;k++){const i=pick(4,44,4);if(i<0)continue;const o={type:'ftr',t:pool[k],lamp:pool[k][0]=='街灯。',x:i%MS,y:(i/MS)|0};ftr.push(o);all.push(o);objAt.set(i,o);}
+  const pool=FTR.slice().sort(()=>r()-0.5);for(let k=0;k<8;k++){const i=pick(4,44,4);if(i<0)continue;const o={type:'ftr',t:pool[k],lamp:FTR.indexOf(pool[k])==2,x:i%MS,y:(i/MS)|0};ftr.push(o);all.push(o);objAt.set(i,o);}
   return{seed:seed,g:g,road:road,explored:new Uint8Array(MS*MS),ents:ents,ftr:ftr,objAt:objAt,sx:sx,sy:sy};
 }
 function startRun(){ev('g2_descend',{run:SV.runs+1});
@@ -317,6 +325,7 @@ const TIPS={
  place:[['操作','中では 左右に 歩く。','▼の 出た ところで「しらべる」。'],['操作','左右の 端まで 歩くと、','外へ 出る。']],
  pick:[['ひろう','持ち帰れる。そのかわり、','感覚を ひとつ 失い、','その物は 地上から 消える。'],['おいていく','なにも 失わない。','覚えて 帰れば、','拠点で 話せる。']],
  loss:[['感覚','3つ 失うと、その回は 止まる。','次に 失うものは、','下の 欄で 光っている。']]};
+if(EN)Object.assign(TIPS,ENJ.tips);
 function tip(key,then){   // 説明を順に出し、終わったら then を呼ぶ。2回目からは出さない
   if(SV.tips[key]||Q.has('notips')){if(then)then();return;}SV.tips[key]=1;save();
   const pages=TIPS[key].slice();const next=()=>{const pg=pages.shift();if(!pg){G.dialog=null;if(then)then();return;}G.dialog={lines:pg.slice(1),head:pg[0],tip:true,t:0,after:next};};next();}
@@ -345,7 +354,7 @@ function closeDialog(){const d=G.dialog;if(d.t<0.3||d.pick)return;G.dialog=null;
 function onLoss(s){flash=1;
   if(s=='sound'){tone(330,1.6,0.14,'sine');vol(0.0001,2.5);}else if(!G.lost.sound){tone(196,0.9,0.12,'sine');}
   if(s=='color')cv.style.filter='grayscale(1)';
-  if(s=='word')setMsg('言葉が '+scr('きえた。'),3,true);else setMsg(SN[s]+'が 消えた。',3);}
+  if(s=='word')setMsg(tr('言葉が ')+scr(tr('きえた。')),3,true);else setMsg(tr(SN[s]+'が 消えた。'),3);}
 function endRun(){SV.runs++;save();baseNew={mel:G.got.mel,words:G.got.words,cols:G.got.cols,t:0};
   const list=G.spots.filter(s=>G.seen[s.id]&&!has(s.id));ask=list.length?{list:list,i:0,sel:-1,opts:null,fb:null,fbT:0,ok:0}:null;}
 function stopRun(){ev('g2_stop',{run:SV.runs+1,got:G.got.mel+G.got.cols+G.got.words});endRun();go('stop');}
@@ -370,7 +379,7 @@ function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r
 function atRope(){return G&&G.mode=='field'&&G.moved&&G.fx==G.sx&&G.fy==G.sy;}
 function action(p){   // 画面にふれた／決定キー。trueなら移動には使わない
   audioInit();if(p&&scene!='ground')p={x:p.x,y:p.y-OY};
-  if(scene=='title'){if(sceneT<1.2)return true;const go1=()=>{if(!started){started=true;ev('g2_start',{again:SV.runs>0?1:0});}if(SV.pro){go('base');enterBase();}else{pro=0;go('pro');}};
+  if(scene=='title'){if(sceneT<1.2)return true;if(p&&hit(BTN_LANG,p.x,p.y)){setLang(EN?'ja':'en');return true;}const go1=()=>{if(!started){started=true;ev('g2_start',{again:SV.runs>0?1:0});}if(SV.pro){go('base');enterBase();}else{pro=0;go('pro');}};
     if(!hasSave()){go1();return true;}
     if(!p||hit(BTN_CONT,p.x,p.y-0)){newConfirm=0;go1();return true;}
     if(hit(BTN_NEW,p.x,p.y)){if(newConfirm>0){SV=fresh();save();newConfirm=0;go1();}else{newConfirm=1;tone(330,0.15,0.08);}return true;}
@@ -383,7 +392,7 @@ function action(p){   // 画面にふれた／決定キー。trueなら移動に
     if(ask.sel>=0&&hit(BTN_OK,p.x,p.y))askAnswer(false);else if(hit(BTN_SKIP,p.x,p.y))askAnswer(true);return true;}
   if(scene=='base'){if(sceneT>0.4&&(!p||hit(BTN_GO,p.x,p.y))){baseNew=null;if(full()&&!SV.sung)startSong();else startRun();}return true;}
   if(scene=='song')return true;
-  if(scene=='end'){if(sceneT>1.2&&p){if(hit(BTN_DB,p.x,p.y)){ev('g2_db_click');open('https://b1f-games.github.io/?utm_source=g2demo&utm_medium=referral');}else if(hit(BTN_X,p.x,p.y)){ev('g2_x_click');open('https://x.com/b1fgames');}}return true;}
+  if(scene=='end'){if(sceneT>1.2&&p){if(hit(BTN_DB,p.x,p.y)){ev('g2_db_click');open('https://b1f-games.github.io/?utm_source=g2demo&utm_medium=referral'+(EN?'&lang=en':''));}else if(hit(BTN_X,p.x,p.y)){ev('g2_x_click');open('https://x.com/b1fgames');}}return true;}
   if(scene=='ground'){
     if(G.stopT>0)return true;
     if(G.dialog){if(G.dialog.pick){if(!p)choose(true);else if(hit(BTN_YES,p.x,p.y))choose(true);else if(hit(BTN_NO,p.x,p.y))choose(false);}else closeDialog();return true;}
@@ -583,11 +592,11 @@ function drawTalkHud(){const ns=nearSpot(),dy=G.mode=='place'?Math.max(6,MAPH-20
   else if(G.dialog){box(8,dy,192,52);G.dialog.lines.forEach((l,i)=>txtG(l,16,dy+7+i*14));if(!G.dialog.pick&&G.dialog.t>0.3&&Math.sin(now*6)>0)txt('▼',187,dy+39,'#aeb8c6',8);}
   // 下の表示：歌と絵の進み、感覚（失う順。次に失うものが点滅）、ボタン
   const hy=MAPH;px(0,hy,W,H-hy,'#0d111a');px(0,hy,W,1,'#7f8ea6');
-  txtG('♪ '+SV.mel.length+'/'+NEED+'　色 '+SV.cols.length+'/'+NEED+'　言葉 '+SV.words.length+'/'+NEED+'　場所 '+Object.keys(G.found).length+'/5',104,hy+4,'#aeb8c6',8,'center');
+  {const sp=EN?'  ':'　';txtG('♪ '+SV.mel.length+'/'+NEED+sp+tr('色')+' '+SV.cols.length+'/'+NEED+sp+tr('言葉')+' '+SV.words.length+'/'+NEED+sp+tr('場所')+' '+Object.keys(G.found).length+'/5',104,hy+4,'#aeb8c6',8,'center');}
   G.order.forEach((s,i)=>{const x=8+i*64,lost=G.lost[s],next=(i==G.lostN);px(x,hy+17,58,16,next&&Math.sin(now*5)>0?'#e9c98a':'#3a4558');px(x+1,hy+18,56,14,lost?'#0d111a':'#151a27');txtG(SN[s],x+29,hy+20,lost?'#4a5568':'#dfe6f2',9,'center');if(lost)px(x+8,hy+25,42,1,'#4a5568');
     if(s=='sound'&&!lost){const ds=nearestSound(),near=ds<260?1-ds/260:0;ctx.strokeStyle='#e9c98a';ctx.lineWidth=1;ctx.globalAlpha=0.3+0.7*G.ring;ctx.beginPath();ctx.arc(x+49,hy+25,1.5+near*3.5+G.ring*1.5,0,7);ctx.stroke();ctx.globalAlpha=1;}});
-  if(G.dialog&&G.dialog.pick){button(BTN_YES,wordsLost()?scr('ひろう'):'ひろう',true);button(BTN_NO,wordsLost()?scr('おいていく'):'おいていく',false);}
-  else if(!G.dialog&&!G.stopT){if(ns)button(BTN_ACT,wordsLost()?scr('しらべる'):'しらべる',true);else if(atRope())button(BTN_ACT,wordsLost()?scr('綱を のぼる'):'綱を のぼる',true);}
+  if(G.dialog&&G.dialog.pick){button(BTN_YES,wordsLost()?scr(tr('ひろう')):'ひろう',true);button(BTN_NO,wordsLost()?scr(tr('おいていく')):'おいていく',false);}
+  else if(!G.dialog&&!G.stopT){if(ns)button(BTN_ACT,wordsLost()?scr(tr('しらべる')):'しらべる',true);else if(atRope())button(BTN_ACT,wordsLost()?scr(tr('綱を のぼる')):'綱を のぼる',true);}
 }
 
 // ---- 拠点・場面を描く ----
@@ -598,16 +607,17 @@ function drawPicture(cx,cy,rr,nNew){
     px(cx+x,cy+y,2,2,c);}
   ctx.strokeStyle='#7f8ea6';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,rr+1,0,7);ctx.stroke();
 }
+function wakeN(){return EN?'Waking '+(SV.runs+1):'目覚め '+(SV.runs+1)+'回目';}
 function drawBase(){
   ctx.imageSmoothingEnabled=false;if(IMG.base.complete)ctx.drawImage(IMG.base,0,0,W,120);
   const singing=scene=='song',nm=Math.min(NEED,SV.mel.length),nw=Math.min(NEED,SV.words.length),bn=baseNew&&baseNew.t<3?baseNew:{mel:0,words:0,cols:0};
-  txt('歌',10,130,'#aeb8c6');
+  txt('歌',EN?9:10,EN?133:130,'#aeb8c6',EN?6:9);
   for(let i=0;i<NEED;i++){const x=24+i*26,hs=i<nm,blink=hs&&i>=nm-bn.mel&&Math.sin(now*10)>0,lit=singing&&song.t>0.6+i*1.5&&song.t<0.6+(i+1)*1.5;px(x,128,24,16,lit?'#e9c98a':'#3a4558');px(x+1,129,22,14,'#151a27');if(hs)txt('♪',x+12,131,blink||lit?'#f6efe0':'#e9c98a',9,'center');}
-  for(let i=0;i<NEED;i++){const x=24+i*26,hs=i<nw,blink=hs&&i>=nw-bn.words&&Math.sin(now*10)>0,lit=singing&&song.t>0.6+i*1.5;px(x,148,24,16,'#3a4558');px(x+1,149,22,14,'#151a27');if(hs)txt(SV.words[i],x+12,153,blink||lit?'#f6efe0':'#aeb8c6',5.5,'center');}
-  txt('絵',10,176,'#aeb8c6');drawPicture(178,180,22,bn.cols);
-  txt('旋律 '+nm+'/'+NEED+'　言葉 '+nw+'/'+NEED,28,176,'#7f8ea6',8);txt('色 '+Math.min(NEED,SV.cols.length)+'/'+NEED,28,190,'#7f8ea6',8);
+  for(let i=0;i<NEED;i++){const x=24+i*26,hs=i<nw,blink=hs&&i>=nw-bn.words&&Math.sin(now*10)>0,lit=singing&&song.t>0.6+i*1.5;px(x,148,24,16,'#3a4558');px(x+1,149,22,14,'#151a27');if(hs)txt(SV.words[i],x+12,153,blink||lit?'#f6efe0':'#aeb8c6',EN?4.5:5.5,'center');}
+  txt('絵',EN?9:10,EN?178:176,'#aeb8c6',EN?6:9);drawPicture(178,180,22,bn.cols);
+  txt(tr('旋律')+' '+nm+'/'+NEED+(EN?'  ':'　')+tr('言葉')+' '+nw+'/'+NEED,28,176,'#7f8ea6',8);txt(tr('色')+' '+Math.min(NEED,SV.cols.length)+'/'+NEED,28,190,'#7f8ea6',8);
   if(singing){if(song.t>NEED*1.5+1)txt('二人で 作った。',84,210,'#f6dfae',10,'center');}
-  else{txt(SV.runs?('目覚め '+(SV.runs+1)+'回目'):'となりの機体は、まだ 泣いている。',84,214,'#7f8ea6',8,'center');
+  else{txt(SV.runs?(wakeN()):'となりの機体は、まだ 泣いている。',84,214,'#7f8ea6',8,'center');
     button(BTN_GO,full()&&!SV.sung?'二人で 歌う':'地上へ 降りる',true);}
 }
 function drawAsk(){const s=ask.list[ask.i];
@@ -623,10 +633,11 @@ function drawAsk(){const s=ask.list[ask.i];
   else{button(BTN_OK,'これだった',ask.sel>=0);button(BTN_SKIP,'おぼえていない',false,9);}
 }
 function drawEnd(){const n=nTaken();drawPicture(104,62,40,0);txt('二人で 作った。',104,114,'#f6dfae',10,'center');
-  txt(n==0?'地上は、そのまま のこっている。':'地上から、'+n+'つの ものが 消えた。',104,134,'#dfe6f2',9,'center');
-  txt('体験版は ここまで。',104,160,'#7f8ea6',8,'center');txt(TITLE+'　B1F Games 次回作（制作中）',104,174,'#7f8ea6',8,'center');
+  txt(n==0?'地上は、そのまま のこっている。':EN?(n==1?'1 thing has':n+' things have')+' vanished from the ground.':'地上から、'+n+'つの ものが 消えた。',104,134,'#dfe6f2',9,'center');
+  txt('体験版は ここまで。',104,160,'#7f8ea6',8,'center');txt(TITLE+tr('　B1F Games 次回作（制作中）'),104,174,'#7f8ea6',8,'center');
   if(sceneT>1.2){button(BTN_DB,'もう1作 DEAR BALLAST を遊ぶ',true);button(BTN_X,'X で 続報を 待つ',false);}}
 let newConfirm=0;
+const BTN_LANG={x:160,get y(){return Math.max(0,Math.floor((272-256)/2)-2)+3;},w:42,h:13};
 function hasSave(){return SV.runs>0||SV.pro;}
 const BTN_CONT={x:8,get y(){return Math.max(0,Math.floor((272-256)/2)-2)+214;},w:88,h:24},BTN_NEW={x:112,get y(){return BTN_CONT.y;},w:88,h:24};
 function drawTitle(){   // タイトル画面：上に空の街、下に地上。綱の下に機体がひとり。胸の穴だけが、あたたかい
@@ -648,9 +659,10 @@ function drawTitle(){   // タイトル画面：上に空の街、下に地上�
   txt('ここに、だれかが いた。',104,y+13,'#e6edf6',9,'center');
   ctx.globalAlpha=1;
   txt('B1F Games',104,top+6,'rgba(230,237,246,0.75)',8,'center');
+  if(sceneT>1.2){const r=BTN_LANG;px(r.x,r.y,r.w,r.h,'rgba(8,10,16,0.5)');px(r.x,r.y+r.h-1,r.w,1,'rgba(230,237,246,0.5)');ctx.font='7px '+FONT;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#e6edf6';ctx.fillText(EN?'日本語':'English',r.x+r.w/2,r.y+3);}   // 言語の切り替え（押すと読み直す）
   if(sceneT>1.2){if(hasSave()){ctx.globalAlpha=Math.min(1,(sceneT-1.2)*2);
       const bx=(r,label,sub,on,warn)=>{px(r.x-1,r.y-1,r.w+2,r.h+2,'rgba(8,10,16,0.65)');px(r.x,r.y,r.w,r.h,warn?'#f08a7a':on?'#e9c98a':'#aeb8c6');px(r.x+1,r.y+1,r.w-2,r.h-2,warn?'#2a1614':on?'#2a2418':'#151a27');txt(label,r.x+r.w/2,r.y+3,warn?'#ffd6cf':on?'#f6dfae':'#dfe6f2',10,'center');txt(sub,r.x+r.w/2,r.y+15,warn?'#f0b0a6':'#9aa6b8',6.5,'center');};
-      bx(BTN_CONT,'つづきから','目覚め '+(SV.runs+1)+'回目',true,false);
+      bx(BTN_CONT,'つづきから',wakeN(),true,false);
       bx(BTN_NEW,newConfirm?'もう一度 押す':'はじめから',newConfirm?'記録が 消えます':'記録を 消して 始める',false,!!newConfirm);ctx.globalAlpha=1;}
     else if(Math.sin(now*3)>-0.3){px(54,top+218,100,20,'rgba(8,10,16,0.55)');txt('画面に ふれて はじめる',104,top+224,'#f2ede2',9,'center');}}
   txt('体験版（制作中）・約10分・音が 出ます（イヤホン推奨）',104,top+258,'#6b778a',7,'center');
@@ -679,7 +691,7 @@ function draw(){
 let last=performance.now();
 function loop(t){const dt=Math.min(0.1,(t-last)/1000);last=t;now=t/1000;update(dt);draw();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-window.__t={get track(){return curTrack;},get tracks(){return Object.keys(TK).filter(k=>TK[k].ready);},get G(){return G;},get scene(){return scene;},get SV(){return SV;},get ask(){return ask;},get music(){return musicOn;},action:action,PLACES:PLACES,PRO:PRO,FONT:FONT,
+window.__t={LANG:LANG,ENJ:ENJ,TIPS:TIPS,FTR:FTR,get track(){return curTrack;},get tracks(){return Object.keys(TK).filter(k=>TK[k].ready);},get G(){return G;},get scene(){return scene;},get SV(){return SV;},get ask(){return ask;},get music(){return musicOn;},action:action,PLACES:PLACES,PRO:PRO,FONT:FONT,
   enter:(p)=>{const e=G.ents.find(e=>e.p==p);G.fx=e.x;G.fy=e.y;G.frx=e.x;G.fry=e.y;G.moved=true;enterPlace(e);},leave:()=>{if(G.mode=='place')exitPlace();},rope:()=>{if(G.mode=='place')exitPlace();G.fx=G.sx;G.fy=G.sy;G.frx=G.sx;G.fry=G.sy;G.moved=true;},
   to:(wx)=>{G.x=wx;G.moved=true;G.cam=Math.max(0,Math.min(WP-W,wx-W/2));},look:()=>{const s=nearSpot();if(s)examine(s);return!!s;},
   close:(yes)=>{let n=0;while(G&&G.dialog&&scene=='ground'&&n++<9){G.dialog.t=1;if(G.dialog.pick)choose(!!yes);else closeDialog();}},
