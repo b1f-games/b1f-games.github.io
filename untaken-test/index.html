@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex">
-<title>UNTAKEN 体験版（制作中） | B1F Games</title>
+<title>UNTAKEN 体験版（制作中） | B1F Games</title><meta property="og:title" content="UNTAKEN 体験版（試作） | B1F Games"><meta property="og:description" content="空の街から、ひとり 降りてきた。地上に、人は もう いない。けれど、暮らしの 跡は まだ 残っている。"><meta property="og:image" content="https://b1f-games.github.io/untaken/og.png"><meta property="og:url" content="https://b1f-games.github.io/untaken/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <style>
 html,body{margin:0;height:100%;background:#0b0d14;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #c{display:block;margin:0 auto;transition:filter 2.5s}
@@ -625,7 +625,7 @@ function drawAsk(){const s=ask.list[ask.i];
 function drawEnd(){const n=nTaken();drawPicture(104,62,40,0);txt('二人で 作った。',104,114,'#f6dfae',10,'center');
   txt(n==0?'地上は、そのまま のこっている。':'地上から、'+n+'つの ものが 消えた。',104,134,'#dfe6f2',9,'center');
   txt('体験版は ここまで。',104,160,'#7f8ea6',8,'center');txt(TITLE+'　B1F Games 次回作（制作中）',104,174,'#7f8ea6',8,'center');
-  if(sceneT>1.2){button(BTN_DB,'前作 DEAR BALLAST を遊ぶ',true);button(BTN_X,'X で 続報を 待つ',false);}}
+  if(sceneT>1.2){button(BTN_DB,'もう1作 DEAR BALLAST を遊ぶ',true);button(BTN_X,'X で 続報を 待つ',false);}}
 let newConfirm=0;
 function hasSave(){return SV.runs>0||SV.pro;}
 const BTN_CONT={x:8,get y(){return Math.max(0,Math.floor((272-256)/2)-2)+214;},w:88,h:24},BTN_NEW={x:112,get y(){return BTN_CONT.y;},w:88,h:24};
